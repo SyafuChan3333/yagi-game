@@ -146,6 +146,16 @@ let muted=load('mute','0')==='1',ac;
 function beep(...fs){if(muted)return;try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();
   fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.07;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)})}catch{}}
 
+// スワイプの「シュッ」: ノイズの音程を一気に上げて消す
+let noise;
+function swish(c=ac,quiet=muted){if(quiet||!c)return;try{
+  if(!noise){noise=c.createBuffer(1,c.sampleRate*.25|0,c.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  const t=c.currentTime,o=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+  o.buffer=noise;f.type='bandpass';f.Q.value=1.2;
+  f.frequency.setValueAtTime(1200,t);f.frequency.exponentialRampToValueAtTime(6500,t+.12);
+  g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.55,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.17);
+  o.connect(f).connect(g).connect(c.destination);o.start(t);o.stop(t+.18)}catch(e){console.error(e)}}
+
 let mode,state='title',n,miss,kind,run,card,html,endAt,limit,hidAt,token=0;
 function show(id){for(const s of['title','play','over'])$(s).hidden=s!==id}
 function title(){token++;state='title';card?.remove();card=null;show('title');
@@ -180,7 +190,7 @@ function answer(d,dx=0,dy=0){
   if(performance.now()>=endAt)return;
   drag=null;
   if(d===kind){
-    n++;$('n').textContent=n;beep(660+Math.min(n,40)*8);
+    n++;$('n').textContent=n;swish();
     const c=card;c.classList.add('fly');c.getBoundingClientRect();
     c.style.transform=`translate(${(d?1:-1)*innerWidth}px,${dy*1.5}px) rotate(${d?25:-25}deg)`;c.style.opacity=0;setTimeout(()=>c.remove(),300);
     if(mode==='end'){limit=Math.max(LIMIT_MIN,limit*LIMIT_STEP);endAt=performance.now()+limit}
@@ -223,7 +233,7 @@ addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='ArrowLeft')answer(
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=performance.now();else if(hidAt!=null){endAt+=performance.now()-hidAt;hidAt=null}});
 
 const mu=()=>{$('mute').textContent=muted?'音 オフ':'音 オン'};
-$('mute').onclick=()=>{muted=!muted;save('mute',muted?1:0);mu();beep(660)};
+$('mute').onclick=()=>{muted=!muted;save('mute',muted?1:0);mu();ac?swish():beep(660)};
 $('m30').onclick=()=>start('30');$('mend').onclick=()=>start('end');
 $('quit').onclick=$('home').onclick=title;$('again').onclick=()=>start(mode);
 $('copy').onclick=async()=>{const s=`ヤギ or ドバイヤギ【${$('mode').textContent}】${n}枚仕分けた！`;
