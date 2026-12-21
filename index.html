@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>ヤギ or ドバイヤギ</title>
+<meta name="description" content="ヤギは左、ドバイヤギは右にスワイプ！30秒で何枚仕分けられる？ミスしたら即終了のエンドレスモードもあるよ。">
+<meta name="theme-color" content="#8fd4ee">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:title" content="ヤギ or ドバイヤギ"><meta property="og:description" content="ヤギは左、ドバイヤギは右にスワイプ！30秒で何枚仕分けられる？ミスしたら即終了のエンドレスモードもあるよ。">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 公開URLが決まったら、URLを書き換えて次の行のコメントを外す(SNSで共有したときの画像)
+<meta property="og:image" content="https://あなたのURL/og.png"> -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b1a12;--paper:#fffaf0;--green:#2f8f46;--sand:#f2b04c;--red:#d8322a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color:var(--ink);background:#8fd4ee;font:500 16px/1.5 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow:hidden;position:fixed;inset:0;user-select:none;-webkit-user-select:none;touch-action:none}
+h1,.big{font-family:"Dela Gothic One","Hiragino Kaku Gothic StdN",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:800 17px/1.3 "M PLUS Rounded 1c",sans-serif;color:var(--ink);border:3px solid var(--ink);border-radius:16px;min-height:48px;cursor:pointer;background:var(--paper);touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+.screen{position:absolute;inset:0;margin:auto;max-width:480px;padding:14px 16px;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="bg" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+<rect width="200" height="800" fill="#8fd4ee"/><rect x="200" width="200" height="800" fill="#ffd98f"/>
+<circle cx="335" cy="120" r="38" fill="#fff3cf"/>
+<g fill="#fff"><ellipse cx="60" cy="120" rx="42" ry="14"/><ellipse cx="82" cy="108" rx="24" ry="16"/><ellipse cx="150" cy="200" rx="34" ry="11"/></g>
+<path d="M0 420Q90 350 200 410V800H0Z" fill="#74bf5a"/><path d="M0 520Q110 450 200 530V800H0Z" fill="#2f8f46"/>
+<path d="M22 425V375L52 350L82 375V425Z" fill="#c9432f"/><path d="M42 425V392H62V425Z" fill="#fffaf0"/>
+<g fill="#e39a5a"><path d="M292 440V290L299 220L306 290V440Z"/><path d="M225 440V340H250V440ZM258 440V365L275 345V440ZM315 440V330L340 310V440ZM350 440V360H378V440Z"/></g>
+<path d="M200 430Q290 380 400 430V800H200Z" fill="#f2b04c"/><path d="M200 560Q310 470 400 540V800H200Z" fill="#dd8d33"/>
+<path d="M0 640H200" stroke="#fffaf0" stroke-width="7"/><path d="M0 665H200" stroke="#fffaf0" stroke-width="7"/><path d="M25 620V690M75 620V690M125 620V690M175 620V690" stroke="#fffaf0" stroke-width="9"/>
+</svg>
+
+<style>
+#title{justify-content:center;gap:12px;text-align:center}
+#title h1{font-size:clamp(34px,10.5vw,50px);color:var(--ink)}
+#title h1 small{display:block;font-size:.55em;margin:2px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair div{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:6px 6px 10px;font-weight:800;font-size:17px;line-height:1.35}
+.pair svg,.pair img{display:block;width:100%;height:min(20vh,170px);object-fit:cover;border-radius:12px}
+.pair b{display:block;font-size:14px}
+.go{display:block;text-align:center;width:100%;padding:10px 18px}
+.go span{font-size:20px}.go small{display:block;font-size:13px;font-weight:500}.go em{display:block;font-style:normal;font-size:14px}.go em:empty{display:none}
+#m30{background:#ffe14d}#mend{background:var(--red);color:#fff}
+#mute{align-self:center;padding:4px 20px;font-size:14px;min-height:44px}
+</style>
+<main id="title" class="screen">
+<h1>ヤギ<small>or</small>ドバイヤギ</h1>
+<div class="pair"><div id="s0"></div><div id="s1"></div></div>
+<button id="m30" class="go"><span>30秒チャレンジ<small>何枚仕分けられる？</small></span><em id="b30"></em></button>
+<button id="mend" class="go"><span>エンドレス<small>1回でもミスしたら即終了</small></span><em id="bend"></em></button>
+<button id="mute">音 オン</button>
+</main>
+
+<style>
+#play{gap:10px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hud p{margin:0;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:4px 14px;font-weight:800;font-size:14px;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.hud .big{font-size:26px}
+#quit{padding:0 14px;font-size:14px;min-height:44px}
+.bar{height:14px;border:3px solid var(--ink);border-radius:9px;background:var(--paper);overflow:hidden}
+#fill{height:100%;background:var(--red);transform-origin:left}
+#stage{flex:1;position:relative;display:grid;place-items:center;min-height:0}
+.card{position:absolute;width:min(78%,44vh,330px);background:var(--paper);border:4px solid var(--ink);border-radius:26px;padding:10px;will-change:transform;cursor:grab}
+.card svg,.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;pointer-events:none}
+#under{transform:rotate(3deg) translateY(8px);background:#eadfc8;aspect-ratio:1}
+.fly{transition:transform .28s ease-out,opacity .28s;pointer-events:none;z-index:3}
+.bad{animation:sh .4s;border-color:var(--red)}
+@keyframes sh{20%,60%{transform:translateX(-14px)}40%,80%{transform:translateX(14px)}}
+#msg{position:absolute;z-index:5;font-size:clamp(40px,14vw,68px);color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;pointer-events:none;text-align:center;white-space:nowrap}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sides button{min-height:64px;font-size:18px}
+#L{background:#c9efb4}#R{background:#ffd27a}
+#over{justify-content:center;text-align:center}
+.panel{background:var(--paper);border:4px solid var(--ink);border-radius:26px;padding:20px 18px;display:grid;gap:12px}
+.panel p{margin:0}#score{font-size:76px}#score small{font-size:28px}
+#new{color:var(--red);font-weight:800;font-size:20px}
+#wrong svg,#wrong img{width:120px;height:120px;object-fit:cover;border-radius:14px;display:block;margin:0 auto 4px}
+#again{background:#ffe14d}
+</style>
+<main id="play" class="screen" hidden>
+<div class="hud"><p><span class="big" id="n">0</span>枚</p><p id="tbox">残り<span class="big" id="t">30</span></p><button id="quit">やめる</button></div>
+<div class="bar"><div id="fill"></div></div>
+<div id="stage"><div class="card" id="under"></div><div id="msg" class="big" aria-live="polite"></div></div>
+<div class="sides"><button id="L">← ヤギ</button><button id="R">ドバイヤギ →</button></div>
+</main>
+<main id="over" class="screen" hidden><div class="panel">
+<p id="mode" style="font-weight:800"></p><p id="score" class="big"></p><p id="new">自己ベスト更新！</p><p id="detail"></p><div id="wrong"></div>
+<button id="again">もう1回</button><button id="copy">結果をコピー</button><button id="home">タイトルへ</button></div></main>
+
+<script>
+{
+/* ===== 設定 =====
+   写真を使うときは PHOTOS に画像のパスか data: URI を並べる(空ならイラスト)。
+   例: yagi:['img/yagi1.jpg','img/yagi2.jpg'] */
+const PHOTOS={yagi:[],dubai:[]};
+const NAMES=['ヤギ','ドバイヤギ'];
+const TIME=30000;          // 30秒チャレンジの長さ
+const STUN=500;            // 30秒チャレンジでミスしたときの停止時間
+const LIMIT_START=3000;    // エンドレス: 1枚あたりの制限時間(最初)
+const LIMIT_MIN=800;       // エンドレス: 制限時間の下限
+const LIMIT_STEP=.975;     // エンドレス: 1枚ごとの短縮率
+
+const $=i=>document.getElementById(i);
+const pick=a=>a[Math.random()*a.length|0];
+const BG=['#f7c9c0','#bfe0ea','#f6e08e','#d6cdee','#cfe6b8'];
+// 体, 影, 模様
+const COAT=[[['#fbf7ee','#dcd2c0','#fbf7ee'],['#a86b3c','#7c4a26','#f3e3cc'],['#4a4340','#2f2a28','#f0ebe2'],['#d9b98c','#b08d60','#fff4df']],
+            [['#a4512b','#7a3519','#a4512b'],['#4b3029','#301c17','#4b3029'],['#e9ddcb','#c7b59c','#b98a62'],['#8d6b55','#694c3a','#d8c3ac']]];
+const LINE='stroke="#2b1a12" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+function draw(k,coat=pick(COAT[k]),bg=pick(BG),flip=Math.random()<.5){
+  const [c,s,m]=coat;
+  const g=k===0?
+  `<path d="M176 96C184 52 214 34 252 44C228 54 214 72 208 104Z" fill="#8d7a62" ${LINE}/>
+   <path d="M150 120C205 85 238 120 248 185L278 305H122C142 262 142 232 136 200Z" fill="${c}" ${LINE}/>
+   <path d="M205 205Q212 255 206 298M232 200Q246 250 246 298" fill="none" stroke="${s}" stroke-width="6" stroke-linecap="round"/>
+   <path d="M98 204C94 234 102 254 113 270C126 250 136 226 134 200Z" fill="${s}" ${LINE}/>
+   <path d="M172 86C150 80 134 91 121 110L70 158C50 176 48 197 64 206C80 215 104 213 124 209C158 204 192 190 202 160C211 126 198 95 172 86Z" fill="${c}" ${LINE}/>
+   <path d="M150 90C142 93 134 99 126 110L76 156C70 162 66 167 63 173C80 178 100 166 116 148C134 130 148 112 150 90Z" fill="${m}"/>
+   <path d="M156 92C142 50 168 18 214 16C190 32 182 56 186 94Z" fill="#a8937a" ${LINE}/><path d="M156 66L178 70M164 46L184 54" stroke="#6d5b46" stroke-width="4"/>
+   <path d="M188 120C212 98 246 98 270 112C250 136 214 146 190 138Z" fill="${s}" ${LINE}/><path d="M204 124Q228 110 250 115" stroke="#e9a99b" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <ellipse cx="146" cy="130" rx="15" ry="13" fill="#f4c93a" ${LINE}/><rect x="136" y="126" width="20" height="8" rx="4" fill="#1c1210"/>
+   <path d="M64 176Q74 172 76 182" fill="none" ${LINE}/><path d="M60 196Q82 200 102 186" fill="none" ${LINE}/>`
+  :`<path d="M150 170C200 110 232 130 240 185L262 305H128C146 270 150 240 144 205Z" fill="${c}" ${LINE}/>
+   <path d="M160 250Q170 278 166 300" fill="none" stroke="${s}" stroke-width="6" stroke-linecap="round"/>
+   <path d="M82 184C70 190 58 202 54 216C52 234 76 242 100 236C120 232 140 222 150 208Z" fill="${s}" ${LINE}/>
+   <path d="M62 204V192H72V200M74 198V187H84V196" fill="#fffbe8" stroke="#2b1a12" stroke-width="3"/>
+   <path d="M192 70C150 44 88 58 66 106C50 146 60 178 82 188C98 200 122 208 148 210C184 204 208 178 214 140C218 106 212 84 192 70Z" fill="${c}" ${LINE}/>
+   <path d="M150 62C112 62 84 80 74 110C66 132 66 150 72 166C84 140 98 112 124 94C136 84 146 74 150 62Z" fill="${m}" opacity=".85"/>
+   <path d="M118 128Q104 142 100 164M134 134Q120 150 116 170" fill="none" stroke="${s}" stroke-width="5" stroke-linecap="round"/>
+   <path d="M72 162Q84 158 88 170" fill="none" ${LINE}/><path d="M82 188Q104 192 124 184" fill="none" ${LINE}/>
+   <ellipse cx="160" cy="112" rx="14" ry="12" fill="#f0dfae" ${LINE}/><ellipse cx="157" cy="115" rx="7" ry="6" fill="#1c1210"/><path d="M144 108Q160 92 178 106Q160 106 144 108Z" fill="${s}" ${LINE}/>
+   <path d="M190 100C222 92 246 124 254 172C262 224 252 274 232 282C208 278 200 226 196 186C193 152 174 122 190 100Z" fill="${s}" ${LINE}/><path d="M214 134Q234 180 230 250" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/>`;
+  return `<svg viewBox="0 0 300 300" role="img" aria-label="${NAMES[k]}"><rect width="300" height="300" fill="${bg}"/><g${flip?' transform="translate(300 0) scale(-1 1)"':''}>${g}</g></svg>`;
+}
+const pic=k=>{const p=PHOTOS[k?'dubai':'yagi'];return p.length?`<img src="${pick(p)}" alt="${NAMES[k]}">`:draw(k)};
+Object.values(PHOTOS).flat().forEach(u=>{new Image().src=u});
+
+const load=(k,d)=>{try{return localStorage.getItem('yagi-'+k)??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem('yagi-'+k,v)}catch{}};
+const best={30:+load(30,0),end:+load('end',0)};
+let muted=load('mute','0')==='1',ac;
+function beep(...fs){if(muted)return;try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();
+  fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.07;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)})}catch{}}
+
+let mode,state='title',n,miss,kind,run,card,html,endAt,limit,hidAt,token=0;
+function show(id){for(const s of['title','play','over'])$(s).hidden=s!==id}
+function title(){token++;state='title';card?.remove();card=null;show('title');
+  $('b30').textContent=best[30]?`ベスト ${best[30]}枚`:'';$('bend').textContent=best.end?`ベスト ${best.end}枚`:''}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function start(m){
+  const my=++token;mode=m;n=miss=run=0;kind=null;limit=LIMIT_START;state='ready';show('play');
+  card?.remove();card=null;$('stage').querySelectorAll('.fly').forEach(e=>e.remove());
+  $('n').textContent=0;$('tbox').style.visibility=m==='end'?'hidden':'visible';$('t').textContent=TIME/1000;$('fill').style.transform='';
+  for(const c of['3','2','1']){$('msg').textContent=c;beep(440);await wait(600);if(my!==token)return}
+  $('msg').textContent='';beep(880);state='play';
+  endAt=performance.now()+(m==='end'?limit:TIME);deal();requestAnimationFrame(()=>tick(my));
+}
+function deal(){
+  let k=Math.random()<.5?0:1;
+  if(k===kind){if(++run>=4){k=1-k;run=1}}else run=1;
+  kind=k;html=pic(k);card=document.createElement('div');card.className='card';
+  card.innerHTML=html;$('stage').append(card);
+}
+function tick(my){
+  if(my!==token||(state!=='play'&&state!=='stun'))return;
+  if(hidAt==null){
+    const left=Math.max(0,endAt-performance.now());
+    $('fill').style.transform=`scaleX(${left/(mode==='end'?limit:TIME)})`;
+    if(mode==='30')$('t').textContent=Math.ceil(left/1000);
+    if(left<=0)return finish(mode==='end'?'時間切れ！':'タイムアップ！');
+  }
+  requestAnimationFrame(()=>tick(my));
+}
+function answer(d,dx=0,dy=0){
+  if(state!=='play'||!card)return;
+  if(performance.now()>=endAt)return;
+  drag=null;
+  if(d===kind){
+    n++;$('n').textContent=n;beep(660+Math.min(n,40)*8);
+    const c=card;c.classList.add('fly');c.getBoundingClientRect();
+    c.style.transform=`translate(${(d?1:-1)*innerWidth}px,${dy*1.5}px) rotate(${d?25:-25}deg)`;c.style.opacity=0;setTimeout(()=>c.remove(),300);
+    if(mode==='end'){limit=Math.max(LIMIT_MIN,limit*LIMIT_STEP);endAt=performance.now()+limit}
+    deal();
+  }else{
+    miss++;beep(180,120);
+    if(mode==='end')return finish('ミス！');
+    state='stun';const my=token,c=card;c.style.transform='';c.classList.add('bad');$('msg').textContent='ミス！';
+    setTimeout(()=>{if(my!==token||state!=='stun')return;$('msg').textContent='';c.classList.remove('bad');state='play'},STUN);
+  }
+}
+async function finish(why){
+  state='done';drag=null;const my=token;$('msg').textContent=why;
+  if(card){card.style.transform='';if(why!=='タイムアップ！')card.classList.add('bad')}
+  if(why==='タイムアップ！')beep(880,660,880);else if(why==='時間切れ！')beep(180,120);
+  await wait(1100);if(my!==token)return;
+  const rec=n>best[mode];if(rec){best[mode]=n;save(mode,n)}
+  $('mode').textContent=mode==='end'?'エンドレス':'30秒チャレンジ';
+  $('score').innerHTML=`${n}<small>枚</small>`;$('new').hidden=!rec;
+  $('detail').textContent=mode==='end'?`自己ベスト ${best.end}枚`:`ミス ${miss}回　自己ベスト ${best[30]}枚`;
+  $('wrong').innerHTML=mode==='end'?`${html}<p>${why==='ミス！'?`正解は「${NAMES[kind]}」`:`「${NAMES[kind]}」で時間切れ`}</p>`:'';
+  $('copy').textContent='結果をコピー';$('msg').textContent='';show('over');
+}
+
+let drag=null;
+$('stage').addEventListener('pointerdown',e=>{if(state!=='play'||drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()};try{$('stage').setPointerCapture(e.pointerId)}catch{}});
+$('stage').addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||state!=='play')return;
+  const x=e.clientX-drag.x,y=e.clientY-drag.y;
+  if(Math.abs(x)>90)return answer(x>0?1:0,x,y);
+  card.style.transform=`translate(${x}px,${y*.4}px) rotate(${x/12}deg)`});
+const up=e=>{if(!drag||drag.id!==e.pointerId)return;const x=e.clientX-drag.x,v=Math.abs(x)/(performance.now()-drag.t+1),y=e.clientY-drag.y;drag=null;
+  if(state!=='play')return;
+  if(e.type==='pointerup'&&(Math.abs(x)>50||(Math.abs(x)>18&&v>.25)))answer(x>0?1:0,x,y);else card.style.transform=''};
+$('stage').addEventListener('pointerup',up);$('stage').addEventListener('pointercancel',up);
+$('L').addEventListener('pointerdown',()=>answer(0));$('R').addEventListener('pointerdown',()=>answer(1));
+// キーボードやスクリーンリーダーからの押下(detail=0)
+$('L').onclick=e=>{if(!e.detail)answer(0)};$('R').onclick=e=>{if(!e.detail)answer(1)};
+addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='ArrowLeft')answer(0);if(e.key==='ArrowRight')answer(1)});
+// 画面を離れている間は時計を止める
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=performance.now();else if(hidAt!=null){endAt+=performance.now()-hidAt;hidAt=null}});
+
+const mu=()=>{$('mute').textContent=muted?'音 オフ':'音 オン'};
+$('mute').onclick=()=>{muted=!muted;save('mute',muted?1:0);mu();beep(660)};
+$('m30').onclick=()=>start('30');$('mend').onclick=()=>start('end');
+$('quit').onclick=$('home').onclick=title;$('again').onclick=()=>start(mode);
+$('copy').onclick=async()=>{const s=`ヤギ or ドバイヤギ【${$('mode').textContent}】${n}枚仕分けた！`;
+  try{await navigator.clipboard.writeText(s);$('copy').textContent='コピーしました'}catch{$('copy').textContent='コピーできませんでした'}};
+$('s0').innerHTML=(PHOTOS.yagi.length?pic(0):draw(0,COAT[0][0],BG[4],false))+'ヤギ<b>← 左にスワイプ</b>';
+$('s1').innerHTML=(PHOTOS.dubai.length?pic(1):draw(1,COAT[1][0],BG[2],true))+'ドバイヤギ<b>右にスワイプ →</b>';
+mu();title();
+}
+</script>
+</body></html>
